@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deutsch A2 – Test Kapitel 1</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f4ec;--card:#fff;--ink:#1d2a44;--mut:#5d6882;--line:#d9d4c3;--acc:#2f4a9e;--yel:#f2b705;--ok:#1f7a4d;--okbg:#e2f4ea;--no:#b3261e;--nobg:#fbe5e3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a2b;--card:#1d2540;--ink:#eef0f7;--mut:#a3accb;--line:#34406a;--acc:#8fa8ff;--yel:#f2b705;--ok:#7fdca8;--okbg:#17382b;--no:#ff9c94;--nobg:#432225}}
+:root[data-theme="dark"]{--bg:#141a2b;--card:#1d2540;--ink:#eef0f7;--mut:#a3accb;--line:#34406a;--acc:#8fa8ff;--ok:#7fdca8;--okbg:#17382b;--no:#ff9c94;--nobg:#432225}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Trebuchet MS",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0 .1em;border-left:8px solid var(--yel);padding-left:12px}
+.sub{color:var(--mut);margin:0 0 18px 20px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:14px}
+.psg{background:var(--bg);border-left:4px solid var(--yel);padding:10px 14px;margin:0 0 14px;font-size:.98rem;border-radius:0 6px 6px 0}
+.q{font-size:1.15rem;font-weight:700;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:11px 14px;margin:8px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.btn{font:inherit;font-weight:700;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:11px 22px;cursor:pointer;margin-top:12px}
+:root:not([data-theme="light"]) .btn{color:#10162b}
+.fb{min-height:1.5em;margin-top:8px;font-weight:700}
+.big{font-size:3.2rem;font-weight:800;margin:0;line-height:1.1}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
+.rv{padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.rv b{color:var(--no)}.rv span{color:var(--ok);font-weight:700}
+.lb{display:block;margin-top:12px;font-size:.9rem;color:var(--mut)}
+.lb input{display:block;width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:4px}
+.lb input:focus{outline:3px solid var(--acc);outline-offset:1px}
+</style></head><body><main>
+<h1>Deutsch A2 – Test zu Kapitel 1</h1>
+<p class="sub">168 Fragen in fünf Bereichen – du kannst auch nur einen Bereich üben</p>
+<div id="app"></div>
+</main>
+<script>
+const P=[
+"Samir: „Ich komme aus Syrien und lebe in Neuberg. Ich bin Elektroniker. Ich muss sehr viel arbeiten. Aber am Wochenende bin ich fast immer im Westpark. Mein Hobby ist Longboarden. Meine Freundin ist manchmal richtig sauer: Du und dein Skateboard! Und was ist mit mir?“",
+"Zofia: „Ich esse gern, aber ich kann nicht gut kochen. Daheim in Polen hat meine Mama für mich gekocht. Oft mache ich Gemüse, Nudeln oder Reis. Das geht schnell. Ich esse auch Fleisch, aber nur sehr selten.“",
+"Amadou: „Ich mache eine Lehre zum IT-Systemtechniker. Ich arbeite jeden Tag von 8:30 Uhr bis 17 Uhr. Manchmal habe ich auch zwei Wochen Unterricht in der Berufsschule. Mein Chef ist total nett.“",
+"Pekka: „Ich komme aus Finnland. Als Wachmann muss ich oft in der Nacht arbeiten, das finde ich nicht so super. Am liebsten würde ich studieren, aber ich habe keine Matura. Ich will unbedingt noch etwas anderes machen.“",
+"Lotte über ihren Papa: „Nach seinem Architekturstudium in Graz ist er als junger Mann durch fast alle Länder rund ums Mittelmeer gereist. Er war fünf Jahre lang mit einem Motorrad unterwegs. Besonders gut hat es ihm im Libanon gefallen. In Beirut hat er bei einer französischen Baufirma eine Stelle bekommen.“",
+"Lotte: „Ich suche ganz dringend eine Wohnung in Neuberg. Am besten ab Mitte Juni.“ Luna: „Hey cool! Ich bin ab dem 30. Mai ein Jahr im Ausland.“ Lotte: „Wow, das passt ja perfekt!“"];
+// [Bereich, Text-Nr. (-1 = keiner), Frage, richtige Antwort, falsch, falsch, falsch]
+const Q=[
+["Grammatik",-1,"Du ___ heute einen Termin bei deinem neuen Arbeitgeber, oder?","hattest","warst","hatten","hast"],
+["Grammatik",-1,"Gestern ___ ich keine Zeit.","hatte","war","habe","hat"],
+["Grammatik",-1,"Ich ___ gestern im Kino. Der Film war super.","war","hatte","habe","wäre"],
+["Grammatik",-1,"Wir haben am Wochenende Fußball ___.","gespielt","gespielen","spielt","gespielet"],
+["Grammatik",-1,"Perfekt von „leben“: Er ...","hat gelebt","ist gelebt","hat geleben","hat lebt"],
+["Grammatik",-1,"Ich ___ sie fast jeden Tag ___ (treffen).","habe … getroffen","habe … getrefft","bin … getroffen","habe … treffen"],
+["Grammatik",-1,"Wir ___ oft Fahrrad ___.","sind … gefahren","haben … gefahren","sind … gefahrt","haben … gefahrt"],
+["Grammatik",-1,"Mein Opa ___ mich ___ (fotografieren).","hat … fotografiert","hat … gefotografiert","hat … fotografieren","ist … fotografiert"],
+["Grammatik",-1,"Die Großeltern ___ auf uns Kinder ___ (aufpassen).","haben … aufgepasst","haben … gepasst auf","sind … aufgepasst","haben … aufpasst"],
+["Grammatik",-1,"Sie ___ sich in einer Baufirma ___ (kennenlernen).","haben … kennengelernt","haben … gekennenlernt","sind … kennengelernt","haben … kennenlernt"],
+["Grammatik",-1,"Maria ___ in Brasilien ___ (bleiben).","ist … geblieben","hat … geblieben","ist … gebleibt","hat … gebleibt"],
+["Grammatik",-1,"Perfekt von „sein“: Ich ___ sieben Jahre alt ___.","bin … gewesen","habe … gewesen","bin … gesein","habe … gewest"],
+["Grammatik",-1,"Zum Glück ___ nie etwas ___ (passieren).","ist … passiert","hat … passiert","ist … gepasst","hat … gepasst"],
+["Grammatik",-1,"Er ___ auf seinen Reisen sehr viel ___ (erleben).","hat … erlebt","hat … geerlebt","ist … erlebt","hat … erleben"],
+["Grammatik",-1,"Sie ___ die Fotos leider ___ (vergessen).","hat … vergessen","hat … vergessst","hat … gevergessen","ist … vergessen"],
+["Grammatik",-1,"Luna ___ es Lotte ___ (versprechen).","hat … versprochen","hat … versprecht","hat … gesprochen","hat … verspricht"],
+["Grammatik",-1,"Es ___ ihm im Libanon gut ___ (gefallen).","hat … gefallen","hat … gefallt","ist … gefallen","hat … gegefallen"],
+["Grammatik",-1,"Als Köchin ___ sie nicht viel Geld ___ (verdienen).","hat … verdient","hat … verdienen","hat … geverdient","ist … verdient"],
+["Grammatik",-1,"Er hat in Beirut eine Stelle ___.","bekommen","gekommen","bekommt","gebekommen"],
+["Grammatik",-1,"Letzte Woche ___ ich den Bus ___ (verpassen).","habe … verpasst","bin … verpasst","habe … gepasst","habe … verpassen"],
+["Wortschatz",-1,"„unglücklich“ bedeutet:","nicht glücklich","ohne Glück","sehr glücklich","glücklich ohne"],
+["Wortschatz",-1,"„sinnlos“ bedeutet:","ohne Sinn","mit viel Sinn","sehr sinnvoll","nicht sinnlich"],
+["Wortschatz",-1,"Wer keine Arbeit hat, ist ...","arbeitslos","arbeitsam","arbeitsfrei","unarbeitet"],
+["Wortschatz",-1,"Wer keine Angst hat, ist ...","mutig","ängstlich","pessimistisch","unglücklich"],
+["Wortschatz",-1,"Wer immer das Beste erwartet, ist ...","optimistisch","pessimistisch","ängstlich","traurig"],
+["Wortschatz",-1,"Wer immer mit dem Schlechtesten rechnet, ist ...","pessimistisch","optimistisch","mutig","glücklich"],
+["Wortschatz",-1,"Wer im Krankenhaus Patienten pflegt, ist ...","Krankenpfleger/in","Elektroniker/in","Kellner/in","Wachmann/Wachfrau"],
+["Wortschatz",-1,"Wer im Restaurant das Essen serviert, ist ...","Kellner/in","Elektroniker/in","Taxifahrer/in","Wachmann/Wachfrau"],
+["Wortschatz",-1,"Ich esse ___ Fleisch. (0 % – ich esse es nicht)","nie","oft","manchmal","immer"],
+["Wortschatz",-1,"Ich bin zu spät aufgestanden und habe den Bus ___.","verpasst","verloren","erlebt","verdient"],
+["Wortschatz",-1,"Ich habe mein Handy ___. Ich finde es nicht mehr.","verloren","verpasst","bekommen","verdient"],
+["Wortschatz",-1,"Er hat in Beirut sehr gut ___.","verdient","vergessen","versprochen","gefallen"],
+["Wortschatz",-1,"Ein Kreuzfahrtschiff ist ein großes ...","Schiff","Flugzeug","Auto","Fahrrad"],
+["Wortschatz",-1,"Ich ___ meine Eltern. Sie sind weit weg.","vermisse","verpasse","verliere","vergesse"],
+["Wortschatz",-1,"Das Gegenteil von „nett“ (Chef) ist ...","schlimm","super","lustig","interessant"],
+["Leseverstehen",0,"Was ist Samirs Beruf?","Elektroniker","Koch","Taxifahrer","Wachmann"],
+["Leseverstehen",0,"Wo ist Samir am Wochenende fast immer?","im Westpark","in einem Club","zu Hause","in Syrien"],
+["Leseverstehen",0,"Warum ist Samirs Freundin manchmal sauer?","Er verbringt viel Zeit mit dem Longboard.","Er muss am Wochenende arbeiten.","Er kocht nie für sie.","Er kommt aus Syrien."],
+["Leseverstehen",1,"Was stimmt für Zofia?","Sie isst gern, kann aber nicht gut kochen.","Sie kocht sehr gut.","Sie isst nie Gemüse.","Sie isst jeden Tag Fleisch."],
+["Leseverstehen",1,"Wer hat in Polen für Zofia gekocht?","ihre Mama","Zofia selbst","ihr Chef","ihre Freundin"],
+["Leseverstehen",1,"Wie oft isst Zofia Fleisch?","sehr selten","oft","jeden Tag","nie"],
+["Leseverstehen",2,"Was macht Amadou?","eine Lehre","ein Studium","Er ist arbeitslos.","Er fährt Taxi."],
+["Leseverstehen",2,"Wann endet Amadous Arbeitstag normalerweise?","um 17 Uhr","um 8:30 Uhr","um 15 Uhr","um 20 Uhr"],
+["Leseverstehen",3,"Was würde Pekka am liebsten machen?","studieren","Wachmann bleiben","nach Finnland fahren","in der Nacht arbeiten"],
+["Leseverstehen",3,"Warum kann Pekka nicht studieren?","Er hat keine Matura.","Er hat kein Geld.","Er hat keine Zeit.","Er ist zu alt."],
+["Leseverstehen",4,"Was hat Lottes Vater studiert?","Architektur","Medizin","Informatik","Tourismus"],
+["Leseverstehen",4,"Womit war Lottes Vater unterwegs?","mit dem Motorrad","mit dem Auto","mit dem Zug","mit dem Fahrrad"],
+["Leseverstehen",4,"Wo hat Lottes Vater eine Stelle bekommen?","in Beirut","in Graz","in Klagenfurt","in Udine"],
+["Leseverstehen",5,"Wer sucht eine Wohnung?","Lotte","Luna","Lottes Mutter","Maria"],
+["Leseverstehen",5,"Warum passt es perfekt?","Luna ist ab Ende Mai ein Jahr im Ausland.","Luna sucht eine Mitbewohnerin.","Lotte fährt ins Ausland.","Die Wohnung ist sehr billig."],
+["Nebensätze",-1,"Ich lerne Deutsch, ...","weil ich in Wien lebe.","weil ich lebe in Wien.","weil in Wien ich lebe.","weil lebe ich in Wien."],
+["Nebensätze",-1,"Ich weiß, ___ du heute arbeitest. (Aussage)","dass","ob","weil","damit"],
+["Nebensätze",-1,"Ich weiß nicht, ___ er heute kommt. (indirekte Frage)","ob","dass","weil","damit"],
+["Nebensätze",-1,"___ ich klein war, habe ich Fußball gespielt. (einmalig in der Vergangenheit)","Als","Wenn","Ob","Damit"],
+["Nebensätze",-1,"___ ich Zeit habe, lerne ich Deutsch. (immer wieder)","Wenn","Als","Dass","Obwohl"],
+["Nebensätze",-1,"___ ich müde bin, arbeite ich noch. (Gegensatz)","Obwohl","Weil","Damit","Falls"],
+["Nebensätze",-1,"Ich lerne Deutsch, ___ ich eine Arbeit finde. (Ziel)","damit","weil","obwohl","ob"],
+["Nebensätze",-1,"Ich habe die Prüfung geschafft, ___ ich viel gelernt habe. (Mittel / Art und Weise)","indem","obwohl","bevor","solange"],
+["Nebensätze",-1,"___ wir die Schule besucht haben, gehen wir ins Restaurant. (Vorzeitigkeit)","Nachdem","Bevor","Während","Bis"],
+["Nebensätze",-1,"Ich frühstücke, ___ ich zur Arbeit gehe.","bevor","nachdem","obwohl","damit"],
+["Nebensätze",-1,"Ich höre Musik, ___ ich die Wohnung putze. (gleichzeitig)","während","bevor","nachdem","bis"],
+["Nebensätze",-1,"___ ich nach Österreich gekommen bin, lerne ich Deutsch.","Seitdem","Bevor","Bis","Damit"],
+["Nebensätze",-1,"Ich rufe dich an, ___ ich im Büro bin. (sofort danach)","sobald","obwohl","ob","damit"],
+["Nebensätze",-1,"___ du krank bist, kannst du online teilnehmen. (Eventualfall)","Falls","Obwohl","Seitdem","Damit"],
+["Nebensätze",-1,"Der Lehrer fragt uns, ___ wir die Hausaufgabe nicht gemacht haben.","warum","obwohl","damit","dass"],
+["Nebensätze",-1,"Ich habe ein Mädchen getroffen, ___ die Beste in unserer Schule ist.","das","der","die","den"],
+["Nebensätze",-1,"Welcher Satz ist richtig?","Ich bleibe zu Hause, weil ich krank bin.","Ich bleibe zu Hause, weil bin ich krank.","Ich bleibe zu Hause, weil ich bin krank.","Ich bleibe zu Hause, weil krank ich bin."],
+["Grammatik",-1,"Er kommt spät. → Perfekt:","Er ist spät gekommen.","Er hat spät gekommen.","Er ist spät gekommt.","Er hat spät gekommt."],
+["Grammatik",-1,"Wir fahren mit dem Zug. → Perfekt:","Wir sind mit dem Zug gefahren.","Wir haben mit dem Zug gefahren.","Wir sind mit dem Zug gefahrt.","Wir haben mit dem Zug gefahrt."],
+["Grammatik",-1,"Ich gehe ___ Arzt. (zu + dem)","zum","zur","im","ums"],
+["Grammatik",-1,"Er ist rund ___ Mittelmeer gereist. (um + das)","ums","zum","im","ins"],
+["Grammatik",-1,"Was würdest du gern machen? – Ich würde gern ...","eine Weltreise machen.","eine Weltreise gemacht.","eine Weltreise machst.","gern eine Weltreise gemacht."],
+["Wortschatz",-1,"Wer nachts ein Gebäude bewacht, ist ein ...","Wachmann","Kellner","Architekt","Lehrer"],
+["Wortschatz",-1,"„Ehrenamtlich arbeiten“ bedeutet:","ohne Bezahlung für andere arbeiten","sehr viel Geld verdienen","nur nachts arbeiten","im Ausland arbeiten"],
+["Wortschatz",-1,"Ein Arbeitszeugnis ...","bekommt man vom Arbeitgeber.","ist ein Foto vom Chef.","ist ein Kochwettbewerb.","ist eine Wohnung."],
+["Wortschatz",-1,"Das Gegenteil von „zufrieden“ ist ...","unzufrieden","zufriedenlos","sinnlos","arbeitslos"],
+["Wortschatz",-1,"„Wir bedauern sehr, dass Sie unser Haus verlassen.“ Das heißt:","Es tut uns sehr leid.","Wir freuen uns sehr.","Wir wissen es nicht.","Wir bedanken uns."],
+["Wortschatz",-1,"Im Seniorenheim leben ...","ältere Menschen","kleine Kinder","Touristen","Studenten"],
+["Wortschatz",-1,"Beim Bewerbungsgespräch spricht man mit ...","dem möglichen Arbeitgeber","dem Arzt","dem Nachbarn","dem Taxifahrer"],
+["Wortschatz",-1,"Die Lehrerin schreit, aber die Schüler ___ nicht.","reagieren","erleben","verdienen","bekommen"]];
+// Arbeitsblatt Nebensatzkonnektoren: [Lösung, Distraktoren, Sätze]; „lösung|Satz“ = abweichende Lösung
+const G=[
+["weil","obwohl damit ob",["Ich bleibe zu Hause, ___ ich krank bin.","Er lernt Deutsch, ___ er in Deutschland studieren will.","___ es regnet, bleiben wir drinnen.","___ sie keine Zeit hatte, kam sie nicht zur Party."]],
+["da","obwohl damit ob",["___ ich keine Antwort erhalten habe, frage ich noch einmal nach.","Er wurde befördert, ___ er sehr gute Leistungen zeigte.","___ das Wetter schlecht war, fiel das Spiel aus.","___ sie sich gut vorbereitet hatte, bestand sie die Prüfung problemlos."]],
+["dass","ob damit obwohl",["Ich hoffe, ___ du bald wieder gesund wirst.","Sie sagte, ___ sie morgen früher kommen würde.","___ er gelogen hat, enttäuscht mich sehr.","___ wir zusammenarbeiten, freut mich sehr."]],
+["wenn","obwohl damit ob",["Ich rufe dich an, ___ ich zu Hause bin.","___ es schneit, fahren wir Ski.","___ du fleißig übst, wirst du schnell besser.","___ er Zeit hat, besucht er seine Großeltern."]],
+["als","ob damit falls",["___ ich Kind war, spielte ich oft im Garten.","Sie war sehr überrascht, ___ sie die Nachricht hörte.","___ er nach Hause kam, war die Tür offen.","___ wir in Paris waren, besuchten wir den Eiffelturm."]],
+["ob","obwohl bevor sobald",["Ich weiß nicht, ___ er heute kommt.","Sie fragte mich, ___ ich Zeit habe.","___ das stimmt, kann ich nicht sagen.","___ er die Prüfung bestanden hat, ist noch unklar."]],
+["obwohl","damit ob bevor",["Er ging zur Arbeit, ___ er krank war.","___ es regnete, gingen wir spazieren.","Sie kaufte das Kleid, ___ es sehr teuer war.","___ er müde war, lernte er weiter."]],
+["damit","obwohl ob nachdem",["Ich spreche langsam, ___ du mich verstehst.","Sie lernt jeden Tag, ___ sie die Prüfung besteht.","___ die Kinder sicher sind, schließt er die Tür ab.","___ wir pünktlich ankommen, fahren wir früh los."]],
+["sodass","obwohl ob bevor",["Es regnete stark, ___ die Straßen überschwemmt wurden.","Er sprach sehr leise, ___ niemand ihn verstand.","damit|___ alle es hören konnten, sprach sie laut.","damit|___ keine Missverständnisse entstehen, erkläre ich es noch einmal."]],
+["indem","obwohl ob bevor",["Du kannst Deutsch lernen, ___ du jeden Tag übst.","Er verbesserte seine Aussprache, ___ er Podcasts hörte.","___ sie hart arbeitete, erreichte sie ihr Ziel.","___ man regelmäßig Sport treibt, bleibt man gesund."]],
+["nachdem","obwohl ob damit",["___ ich gefrühstückt hatte, ging ich zur Arbeit.","___ sie die Prüfung bestanden hatte, feierte sie.","___ er angekommen war, rief er seine Mutter an.","___ wir gegessen hatten, machten wir einen Spaziergang."]],
+["bevor","obwohl ob damit",["Ich wasche mir die Hände, ___ ich esse.","___ du gehst, sag mir Bescheid.","___ er das Haus verließ, schaltete er das Licht aus.","___ wir buchen, vergleichen wir die Preise."]],
+["während","ob damit dass",["___ ich koche, hört mein Mann Musik.","___ sie studierte, arbeitete er in einer Firma.","___ es draußen regnete, las sie ein Buch.","___ er geduldig ist, ist sie oft ungeduldig."]],
+["bis","obwohl ob damit",["Warte hier, ___ ich zurückkomme.","___ du fertig bist, lese ich die Zeitung.","Er arbeitete weiter, ___ es dunkel wurde.","___ der Arzt kommt, bleibt der Patient ruhig liegen."]],
+["seit / seitdem","obwohl ob damit",["___ er in Berlin wohnt, fährt er Fahrrad zur Arbeit.","___ sie verheiratet sind, wohnen sie in einem Haus.","___ ich Deutsch lerne, verstehe ich mehr Filme.","___ er das Rauchen aufgegeben hat, fühlt er sich besser."]],
+["sobald","obwohl ob damit",["___ ich fertig bin, rufe ich dich an.","___ die Sonne aufgeht, beginnt die Wanderung.","___ er die Nachricht erhielt, antwortete er sofort.","___ die Kinder schlafen, können wir fernsehen."]],
+["solange","obwohl ob damit",["___ du hier bist, fühle ich mich sicher.","___ es nicht regnet, können wir draußen spielen.","Du darfst hier bleiben, ___ du willst.","___ er arbeitet, kann er sich kein Auto leisten."]],
+["falls","obwohl ob damit",["___ es regnet, nehmen wir einen Regenschirm mit.","___ du Hilfe brauchst, ruf mich an.","___ er nicht kommt, fangen wir ohne ihn an.","___ Sie Fragen haben, wenden Sie sich an uns."]],
+["sofern","obwohl ob damit",["___ keine Einwände bestehen, beginnen wir morgen.","___ das Wetter mitspielt, findet das Fest im Garten statt.","___ er die Prüfung besteht, darf er weiterstudieren.","___ Sie einverstanden sind, unterschreiben wir den Vertrag."]],
+["zumal","obwohl ob damit",["Ich gehe früh schlafen, ___ ich morgen früh aufstehen muss.","Er will nicht kommen, ___ er die Leute kaum kennt.","da|___ es bereits dunkel war, beschlossen wir umzukehren.","da|___ sie sehr müde war, ging sie sofort ins Bett."]],
+["wer","wann wohin woher",["Ich weiß nicht, ___ das gemacht hat."]],
+["warum","wer wohin woher",["Ich frage mich, ___ er so traurig ist."]],
+["was","wo wohin wann",["___ du gesagt hast, stimmt nicht."]],
+["wo","was wer wohin",["___ er wohnt, weiß ich leider nicht."]],
+["der","die das den",["Der Mann, ___ dort steht, ist mein Nachbar."]],
+["das","der die dem",["Das Buch, ___ ich lese, ist sehr spannend.","Das Auto, ___ vor der Tür parkt, gehört meinem Bruder."]],
+["die","der das den",["Die Frau, ___ du gestern getroffen hast, ist meine Kollegin."]]];
+G.forEach(([a,d,ss])=>ss.forEach(s=>{let ans=a;if(s.includes("|"))[ans,s]=s.split("|");const f=w=>s.startsWith("___")?w[0].toUpperCase()+w.slice(1):w;Q.push(["Konnektoren",-1,s,f(ans),...d.split(" ").map(f)])}));
+// Formspree-Adresse hier einfügen, z. B. "https://formspree.io/f/abcdwxyz" (leitet an training@smartacademy.at weiter)
+const FORM_URL="https://formspree.io/f/mzernaav";
+const ALL=Q.slice();
+const app=document.getElementById("app");
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let i,sel,score,log;
+function start(){
+  const secs=[...new Set(ALL.map(q=>q[0]))];
+  app.innerHTML=`<div class="card"><p class="q">Was möchtest du üben?</p><div id="m"></div></div>`;
+  const m=document.getElementById("m");
+  [["Alle Fragen",null,ALL.length],...secs.map(s=>[s=="Konnektoren"?"Konnektoren (Arbeitsblatt)":s,s,ALL.filter(q=>q[0]===s).length])].forEach(([t,s,n])=>{const b=document.createElement("button");b.className="opt";b.textContent=`${t} – ${n} Fragen`;b.onclick=()=>begin(s);m.appendChild(b)});
+}
+function begin(s){Q.length=0;ALL.filter(q=>!s||q[0]===s).forEach(q=>Q.push(q));i=0;score=0;log=[];sel=null;show()}
+function show(){
+  const q=Q[i],o=sh(q.slice(3));
+  app.innerHTML=`<div class="meta"><span>${q[0]}</span><span>Frage ${i+1} von ${Q.length}</span></div>
+  <div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+  <div class="card">${q[1]>=0?`<p class="psg">${P[q[1]]}</p>`:""}<p class="q">${q[2]}</p><div id="o"></div><div class="fb" id="fb" aria-live="polite"></div><button class="btn" id="nx" hidden>${i<Q.length-1?"Weiter":"Ergebnis ansehen"}</button></div>`;
+  const box=document.getElementById("o");
+  o.forEach(t=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>pick(b,t,q);box.appendChild(b)});
+  document.getElementById("nx").onclick=()=>{i++;i<Q.length?show():end()};
+}
+function pick(b,t,q){
+  const ok=t===q[3];if(ok)score++;
+  log.push({q,t,ok});
+  [...document.querySelectorAll(".opt")].forEach(x=>{x.disabled=true;if(x.textContent===q[3])x.classList.add("ok")});
+  if(!ok)b.classList.add("no");
+  document.getElementById("fb").textContent=ok?"Richtig!":"Nicht ganz – die richtige Antwort ist markiert.";
+  document.getElementById("fb").style.color=ok?"var(--ok)":"var(--no)";
+  const n=document.getElementById("nx");n.hidden=false;n.focus();
+}
+function end(){
+  const pct=Math.round(score/Q.length*100);
+  const [note,txt]=pct>=90?[1,"Sehr gut"]:pct>=80?[2,"Gut"]:pct>=65?[3,"Befriedigend"]:pct>=50?[4,"Genügend"]:[5,"Nicht genügend"];
+  const secs=["Grammatik","Nebensätze","Wortschatz","Leseverstehen","Konnektoren"].filter(s=>log.some(x=>x.q[0]===s)).map(s=>{const l=log.filter(x=>x.q[0]===s);return `<div class="row"><span>${s}</span><b>${l.filter(x=>x.ok).length} / ${l.length}</b></div>`}).join("");
+  const wrong=log.filter(x=>!x.ok).map(x=>`<div class="rv">${x.q[2]}<br>Deine Antwort: <b>${x.t}</b><br>Richtig: <span>${x.q[3]}</span></div>`).join("")||"<p>Alles richtig – ausgezeichnet!</p>";
+  app.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="card"><p class="big">${score} / ${Q.length}</p><p><b>${pct} %</b> – Note ${note}: ${txt}</p>${secs}<button class="btn" id="rs">Test wiederholen</button></div>
+  <div class="card"><b>Ergebnis an Smart Academy senden</b><label class="lb">Name<input id="fn" autocomplete="name"></label><label class="lb">Telefonnummer<input id="fp" type="tel" autocomplete="tel"></label><label class="lb">E-Mail<input id="fe" type="email" autocomplete="email"></label><div class="fb" id="fm" aria-live="polite"></div><button class="btn" id="sd">Ergebnis senden</button> <button class="btn" id="cp" style="background:var(--mut)">Text kopieren</button></div>
+  <div class="card"><b>Das solltest du wiederholen</b>${wrong}</div>`;
+  const mail=()=>{
+    const v=id=>document.getElementById(id).value.trim();
+    const secTxt=[...new Set(log.map(x=>x.q[0]))].map(s=>{const l=log.filter(x=>x.q[0]===s);return `${s}: ${l.filter(x=>x.ok).length} / ${l.length}`}).join("\n");
+    const errs=log.filter(x=>!x.ok).map(x=>`- ${x.q[2].slice(0,70)} -> ${x.t}`).join("\n").slice(0,1000);
+    return {n:v("fn"),e:v("fe"),subj:`Deutsch A2 Test - ${v("fn")} - ${score}/${Q.length}`,
+      body:`Name: ${v("fn")}\nTelefon: ${v("fp")}\nE-Mail: ${v("fe")}\nDatum: ${new Date().toLocaleDateString("de-AT")}\n\nErgebnis: ${score} / ${Q.length} (${pct} %) - Note ${note}: ${txt}\n${secTxt}\n\nFalsche Antworten:\n${errs||"keine"}`};
+  };
+  const fm=document.getElementById("fm");
+  document.getElementById("sd").onclick=()=>{
+    const m=mail();
+    if(!m.n||!/^\S+@\S+\.\S+$/.test(m.e)){fm.style.color="var(--no)";fm.textContent="Bitte Namen und eine gültige E-Mail-Adresse eingeben.";return}
+    if(FORM_URL){const b=document.getElementById("sd");b.disabled=true;fm.style.color="var(--mut)";fm.textContent="Wird gesendet …";fetch(FORM_URL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:m.n,telefon:document.getElementById("fp").value.trim(),email:m.e,_subject:m.subj,message:m.body})}).then(r=>{if(!r.ok)throw 0;fm.style.color="var(--ok)";fm.textContent="Danke! Dein Ergebnis wurde an Smart Academy gesendet."}).catch(()=>{b.disabled=false;fm.style.color="var(--no)";fm.textContent="Senden nicht möglich. Bitte „Text kopieren“ nutzen und per E-Mail an training@smartacademy.at senden."});return}
+    fm.style.color="var(--ok)";fm.textContent="Dein E-Mail-Programm öffnet sich. Bitte dort auf „Senden“ klicken.";
+    window.location.href=`mailto:training@smartacademy.at?subject=${encodeURIComponent(m.subj)}&body=${encodeURIComponent(m.body)}`;
+  };
+  document.getElementById("cp").onclick=async()=>{
+    const m=mail();
+    try{await navigator.clipboard.writeText(`An: training@smartacademy.at\nBetreff: ${m.subj}\n\n${m.body}`);fm.style.color="var(--ok)";fm.textContent="Kopiert. Bitte per E-Mail an training@smartacademy.at senden."}
+    catch(e){fm.style.color="var(--no)";fm.textContent="Kopieren nicht möglich. Bitte Ergebnis per Screenshot an training@smartacademy.at senden."}
+  };
+  document.getElementById("rs").onclick=start;window.scrollTo(0,0);
+}
+start();
+</script></body></html>
