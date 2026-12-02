@@ -34,7 +34,7 @@ h1{font-size:1.6rem;margin:.2em 0 .1em;border-left:8px solid var(--yel);padding-
 .lb input:focus{outline:3px solid var(--acc);outline-offset:1px}
 </style></head><body><main>
 <h1>Deutsch A2 – Test zu Kapitel 1</h1>
-<p class="sub">168 Fragen in fünf Bereichen – du kannst auch nur einen Bereich üben</p>
+<p class="sub">168 Fragen in einem Test – Grammatik, Nebensätze, Wortschatz, Leseverstehen und Konnektoren</p>
 <div id="app"></div>
 </main>
 <script>
@@ -163,7 +163,8 @@ const ALL=Q.slice();
 const app=document.getElementById("app");
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let i,sel,score,log;
-function start(){
+function start(){begin(null)}
+function menu(){
   const secs=[...new Set(ALL.map(q=>q[0]))];
   app.innerHTML=`<div class="card"><p class="q">Was möchtest du üben?</p><div id="m"></div></div>`;
   const m=document.getElementById("m");
