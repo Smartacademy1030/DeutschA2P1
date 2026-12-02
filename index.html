@@ -163,7 +163,22 @@ const ALL=Q.slice();
 const app=document.getElementById("app");
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let i,sel,score,log;
-function start(){begin(null)}
+let activeCode="";
+const CODES=new Set(["a9a1bd0f6aa7a5f8","add7569151c63757","cec22ada2cd5dfc1","7307c7f75f4014e6","0ce2db6a70f9ca44","c68601141e94d365","15c412614fc088b6","9cef8b15ea4b3952","8d1ee5888c934757","4d0efe4bd3b94a60","1655c09edc14eda9","826b8c3c9837a6ab","cc10106d229f8ec2","9e76b70576ce8990","8e4eb00cf3253b51","0a67888bc3329367","6de3a6a9b7bad380","cdfc59424937615e","4d4e1579eb3132ee","72f5589114bcbc9e","40de14b15e9d7192","0f58acf3f9082c2b","a77be8f15c628d10","eddd5c8ea689614a","b1c04efae3edc856","6becd7d9306de357","76e15051d982596d","2e4c7b109c65a01a","038e6dba31580aa9","1dc7d97a1cba247d","74f828572da73c24","c69fc217184ecc8c","affb04f63f5aa27b","eaa5f31dbb0b9da7","64014a9699451976","bebcf9610baa5b52","f056c7c7261ce567","00bb9203d40aa3bb","502d4df5938814fd","1f7d9401860d36af","c44d0049cca718c0","d741efe3bebc50d0","2b37bcc0838a29e7","20c549d20a676c27","11f706d8fc21de75","c7807dd857b6acb3","deb0b9a1ecac0708","a1a7993a2e38b4f6","9590c774e0614b29","90f2f9f237c3c70f","fa09b7480bb9accb","adc078a4bcf42d58","04b678290a5f57dd","ebe461e9ef961b2d","d545b2e0e3282d61","58e809c184c7f3d0","1fb2bbd3aa232944","1c7b20c2a2973a8c","775537c627f03ba7","61a578e2d500998c","0e1339e5ee08913d","4157530ed28ebb0c","db3a05968aa6c919","24db67dbcc668163","bfb9eddf22da09f7","a40e9d86e5a6e56a","daee43b39ab813e0","11648b748c602780","c8da5c5adfb767dc","c5d70e734bc3ec9f","1b6727fdeb336fcc","14612b5da1cd93e2","273bb340bf03c1d0","ebf5a3c584bf9a6d","a7d10bb8ef85da29","30e7a53f011a3ef6","aea11a659f04e614","9ed183524e6e05b7","1370772badc2421f","237e608c834a6f34","1d16d9cbec74ca94","4b840b3363cd1d42","e2ab740393c00ddd","5b903dc395d640e5","0c16c95ad325c22b","9df241e37fa09982","726c7fdf4fe38742","92ac8bd0af3c9475","a7246dbae179e72b","9b1d0bd1a50c5284","e50a84ac343ef0a7","cf01c56e8b2ff236","5feb194cf1cea090","3ee66e751595248b","15f9fcd736ac2f1b","a92935965dab3eba","1466de5401350c3b","635db8726001d3ec","7dd66c3def78f038","1ed5c76a09caab0d"]);
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("A2salt:"+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16)}
+function usedCodes(){try{return JSON.parse(localStorage.getItem("a2used")||"[]")}catch(e){return []}}
+function start(){
+  app.innerHTML=`<div class="card"><p class="q">Zugangscode eingeben</p><p>Du hast den Code von Smart Academy erhalten. Jeder Code kann nur einmal verwendet werden.</p><label class="lb">Code<input id="cd" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX"></label><div class="fb" id="cm" aria-live="polite"></div><button class="btn" id="go">Test starten</button></div>`;
+  const go=async()=>{
+    const c=document.getElementById("cd").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");const m=document.getElementById("cm");m.style.color="var(--no)";
+    if(!c){m.textContent="Bitte gib deinen Code ein.";return}
+    let h;try{h=await sha(c)}catch(e){m.textContent="Dieser Browser wird nicht unterst\u00fctzt.";return}
+    if(!CODES.has(h)){m.textContent="Ung\u00fcltiger Code.";return}
+    if(usedCodes().includes(h)){m.textContent="Dieser Code wurde bereits verwendet.";return}
+    try{localStorage.setItem("a2used",JSON.stringify([...usedCodes(),h]))}catch(e){}
+    activeCode=c.slice(0,4)+"-"+c.slice(4);begin(null)};
+  document.getElementById("go").onclick=go;document.getElementById("cd").onkeydown=e=>{if(e.key==="Enter")go()};
+}
 function menu(){
   const secs=[...new Set(ALL.map(q=>q[0]))];
   app.innerHTML=`<div class="card"><p class="q">Was möchtest du üben?</p><div id="m"></div></div>`;
@@ -202,13 +217,13 @@ function end(){
     const secTxt=[...new Set(log.map(x=>x.q[0]))].map(s=>{const l=log.filter(x=>x.q[0]===s);return `${s}: ${l.filter(x=>x.ok).length} / ${l.length}`}).join("\n");
     const errs=log.filter(x=>!x.ok).map(x=>`- ${x.q[2].slice(0,70)} -> ${x.t}`).join("\n").slice(0,1000);
     return {n:v("fn"),e:v("fe"),subj:`Deutsch A2 Test - ${v("fn")} - ${score}/${Q.length}`,
-      body:`Name: ${v("fn")}\nTelefon: ${v("fp")}\nE-Mail: ${v("fe")}\nDatum: ${new Date().toLocaleDateString("de-AT")}\n\nErgebnis: ${score} / ${Q.length} (${pct} %) - Note ${note}: ${txt}\n${secTxt}\n\nFalsche Antworten:\n${errs||"keine"}`};
+      body:`Code: ${activeCode}\nName: ${v("fn")}\nTelefon: ${v("fp")}\nE-Mail: ${v("fe")}\nDatum: ${new Date().toLocaleDateString("de-AT")}\n\nErgebnis: ${score} / ${Q.length} (${pct} %) - Note ${note}: ${txt}\n${secTxt}\n\nFalsche Antworten:\n${errs||"keine"}`};
   };
   const fm=document.getElementById("fm");
   document.getElementById("sd").onclick=()=>{
     const m=mail();
     if(!m.n||!/^\S+@\S+\.\S+$/.test(m.e)){fm.style.color="var(--no)";fm.textContent="Bitte Namen und eine gültige E-Mail-Adresse eingeben.";return}
-    if(FORM_URL){const b=document.getElementById("sd");b.disabled=true;fm.style.color="var(--mut)";fm.textContent="Wird gesendet …";fetch(FORM_URL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:m.n,telefon:document.getElementById("fp").value.trim(),email:m.e,_subject:m.subj,message:m.body})}).then(r=>{if(!r.ok)throw 0;fm.style.color="var(--ok)";fm.textContent="Danke! Dein Ergebnis wurde an Smart Academy gesendet."}).catch(()=>{b.disabled=false;fm.style.color="var(--no)";fm.textContent="Senden nicht möglich. Bitte „Text kopieren“ nutzen und per E-Mail an training@smartacademy.at senden."});return}
+    if(FORM_URL){const b=document.getElementById("sd");b.disabled=true;fm.style.color="var(--mut)";fm.textContent="Wird gesendet …";fetch(FORM_URL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:m.n,telefon:document.getElementById("fp").value.trim(),email:m.e,_subject:m.subj,code:activeCode,message:m.body})}).then(r=>{if(!r.ok)throw 0;fm.style.color="var(--ok)";fm.textContent="Danke! Dein Ergebnis wurde an Smart Academy gesendet."}).catch(()=>{b.disabled=false;fm.style.color="var(--no)";fm.textContent="Senden nicht möglich. Bitte „Text kopieren“ nutzen und per E-Mail an training@smartacademy.at senden."});return}
     fm.style.color="var(--ok)";fm.textContent="Dein E-Mail-Programm öffnet sich. Bitte dort auf „Senden“ klicken.";
     window.location.href=`mailto:training@smartacademy.at?subject=${encodeURIComponent(m.subj)}&body=${encodeURIComponent(m.body)}`;
   };
